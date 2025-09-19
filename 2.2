@@ -1,0 +1,34 @@
+import java.util.*;
+
+public class AutoboxingSumExample {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        // List to store integers (Integer wrapper class is used)
+        List<Integer> numbers = new ArrayList<>();
+
+        System.out.println("Enter numbers separated by spaces:");
+        String input = sc.nextLine();
+
+        // Split input into tokens
+        String[] tokens = input.split(" ");
+
+        // Parse each token into an Integer (Autoboxing happens here)
+        for (String token : tokens) {
+            int num = Integer.parseInt(token); // String → int
+            numbers.add(num); // int → Integer (Autoboxing)
+        }
+
+        // Calculate sum (Unboxing happens automatically while adding)
+        int sum = 0;
+        for (Integer n : numbers) {
+            sum += n; // Integer → int (Unboxing)
+        }
+
+        // Display results
+        System.out.println("Numbers: " + numbers);
+        System.out.println("Sum = " + sum);
+
+        sc.close();
+    }
+}
